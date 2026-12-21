@@ -1,0 +1,309 @@
+# TÀI LIỆU YÊU CẦU — Website demo "Đồ Gỗ Trường Phát"
+
+> **Nguồn:** Phiếu DEV 109 (file `do-go-truong-phat.pdf`), do sale ghi.
+> **Vai trò của file này:** đây là **nguồn sự thật duy nhất** về phạm vi và nội dung dự án. Mọi code, nội dung, thiết kế phải truy được về một mục trong file này. Rules làm việc nằm ở [RULES.md](RULES.md).
+>
+> Quy ước trong file:
+> - **[PHIẾU]** = nguyên văn / đúng nghĩa từ phiếu sale. Không được tự ý sửa.
+> - **[ĐỀ XUẤT]** = dev suy ra hoặc đề xuất để hoàn thiện demo. Được phép điều chỉnh, nhưng phải ghi lại vào mục 12.
+> - **[CHỜ XÁC NHẬN]** = phiếu chưa có hoặc chưa rõ. Không được bịa; dùng placeholder theo [RULES.md](RULES.md) mục R2.
+
+---
+
+## 1. Thông tin phiếu
+
+| Trường | Giá trị | Ghi chú |
+|---|---|---|
+| Số phiếu (STT) | **109** | [PHIẾU] |
+| Ngày giao hồ sơ | **18/12/2026** | [PHIẾU] |
+| Sale phụ trách | **Ngọc Ánh** | [PHIẾU] |
+| Mã DN (file sale) | **DN0066** | [PHIẾU] |
+| Hạn giao demo | _(trống)_ | [CHỜ XÁC NHẬN]: phiếu ghi "Nhắc: **SALE GHI HẠN**", sale chưa ghi hạn |
+| Ưu tiên (GĐ chọn) | _(trống)_ | [CHỜ XÁC NHẬN] |
+| Khách đồng ý xem demo? (bắt buộc) | _(trống)_ | [CHỜ XÁC NHẬN]: trường bắt buộc nhưng sale chưa điền |
+| Ngày gửi khách | _(trống)_ | Sale điền sau |
+| Phản hồi của khách | _(trống)_ | Sale điền sau |
+
+### 1.1. Các ô dev phải điền (ô vàng trên phiếu)
+
+Đầu phiếu ghi "Dev điền 3 ô vàng" nhưng thực tế có **4 ô vàng**. Dev điền đủ cả 4:
+
+1. **Dev phụ trách**: chọn tên.
+2. **Trạng thái demo**: chọn trạng thái.
+3. **Link demo**: dán link demo đã deploy.
+4. **Trạng thái gửi sale**: chọn **"Xong - chờ sale gửi"** khi demo hoàn tất thì phiếu tự đóng.
+
+> Chỉ chọn "Xong - chờ sale gửi" khi đã qua toàn bộ checklist ở [RULES.md](RULES.md) mục R10.
+
+---
+
+## 2. Thông tin doanh nghiệp
+
+| Trường | Giá trị | Ghi chú |
+|---|---|---|
+| Tên doanh nghiệp | **Đồ Gỗ Trường Phát** | [PHIẾU]. Viết đúng chính tả, có dấu, viết hoa như trên |
+| Ngành | Nội thất / Xây dựng | [PHIẾU] |
+| Tỉnh / TP | Long Xuyên | [PHIẾU]. Long Xuyên thuộc tỉnh An Giang |
+| Người liên hệ | _(trống)_ | [CHỜ XÁC NHẬN] |
+| SĐT / Zalo | **093 126 85 43** | [PHIẾU]. Link gọi: `tel:0931268543`; Zalo: `https://zalo.me/0931268543` |
+| Facebook Page | https://www.facebook.com/dogotruongphat | [PHIẾU] |
+| Google Maps | https://maps.app.goo.gl/Zhoye9xpN9XW41M77 | [PHIẾU]. Trong PDF link bị xuống dòng ("…XW41M" + "77"), link đầy đủ như bên trái. Chưa rõ đây là cửa hàng nào trong 2 cửa hàng |
+| Website hiện tại | _(không có)_ | Làm website mới |
+
+### 2.1. Hệ thống cửa hàng
+
+| Cửa hàng | Địa chỉ | Link Maps | Giờ mở cửa | SĐT riêng |
+|---|---|---|---|---|
+| Long Xuyên | [CHỜ XÁC NHẬN] | Có thể là link Maps ở trên [CHỜ XÁC NHẬN] | [CHỜ XÁC NHẬN] | [CHỜ XÁC NHẬN] |
+| Châu Đốc | [CHỜ XÁC NHẬN] | [CHỜ XÁC NHẬN]: phiếu chỉ có 1 link Maps | [CHỜ XÁC NHẬN] | [CHỜ XÁC NHẬN] |
+
+---
+
+## 3. Tài nguyên (asset)
+
+| Loại | Link | Ghi chú |
+|---|---|---|
+| Logo (bắt buộc) | https://drive.google.com/file/d/1f-fXpAyOFCVpCp2kaea0VI5eU3vrTBvS/view?usp=sharing | Trong PDF link bị xuống dòng sau `1f-`. Bản trích text làm mất dấu `-` (`1ffXpAy…`). **Thử bản có `-` trước.** Đã có logo thật: `public/images/logo/logo-tp.png` (tách nền tròn) |
+| Ảnh / tư liệu (bắt buộc) | https://drive.google.com/drive/folders/1C_S5RigOQYAblraobILI6RwVjIeo0Hs5?usp=drive_link | Nguồn ảnh sản phẩm và ảnh giao hàng thực tế. Ưu tiên ảnh thật trong folder này |
+
+---
+
+## 4. Mục tiêu website
+
+- **Mục tiêu chính: BÁN HÀNG** [PHIẾU].
+  → Mọi trang phải dẫn khách tới hành động mua/liên hệ: **Gọi điện, Chat Zalo, Gửi form đặt đóng, Xem cửa hàng gần nhất**. [ĐỀ XUẤT]
+- Ngôn ngữ: **chỉ Tiếng Việt** [PHIẾU]. Không làm đa ngôn ngữ.
+
+---
+
+## 5. Sản phẩm / dịch vụ chính [PHIẾU]
+
+1. **Giường ngủ gỗ và combo phòng ngủ** (giường + tủ quần áo 4–5 cánh).
+2. **Tủ quần áo gỗ** nhiều kích thước, nhiều màu gỗ.
+3. **Đồ gỗ tự nhiên giá rẻ cho phòng khách, phòng ăn.** ⚠ Phiếu ghi "_sale xác nhận danh mục cụ thể_", nên danh mục con [CHỜ XÁC NHẬN]. Tạm thời chỉ dùng 2 nhóm "Phòng khách" và "Phòng ăn", không tự đặt tên sản phẩm cụ thể như "sofa gỗ X".
+4. **Nhận đóng đồ gỗ theo yêu cầu.**
+5. **Bán sỉ và lẻ, có trả góp 0%.**
+
+### 5.1. Danh mục sản phẩm [ĐỀ XUẤT dựa trên mục 5]
+
+| Slug | Tên danh mục | Nguồn |
+|---|---|---|
+| `giuong-ngu` | Giường ngủ gỗ | Mục 5.1 |
+| `combo-phong-ngu` | Combo phòng ngủ (giường + tủ 4–5 cánh) | Mục 5.1 |
+| `tu-quan-ao` | Tủ quần áo gỗ | Mục 5.2 |
+| `phong-khach` | Đồ gỗ phòng khách | Mục 5.3 [CHỜ XÁC NHẬN chi tiết] |
+| `phong-an` | Đồ gỗ phòng ăn | Mục 5.3 [CHỜ XÁC NHẬN chi tiết] |
+
+### 5.2. Mô hình dữ liệu sản phẩm [ĐỀ XUẤT]
+
+Phiếu yêu cầu trang chi tiết có: **ảnh, kích thước, chất liệu, bảo hành**. Các trường này bắt buộc trong model:
+
+```ts
+type Product = {
+  slug: string;              // kebab-case không dấu, duy nhất
+  name: string;              // tiếng Việt có dấu
+  category: CategorySlug;    // theo bảng 5.1
+  images: { src: string; alt: string }[]; // >= 1 ảnh; alt tiếng Việt
+  dimensions: string[];      // BẮT BUỘC [PHIẾU], vd "Ngang 1m6 x Dài 2m"; có thể nhiều kích thước
+  material: string;          // BẮT BUỘC [PHIẾU], vd loại gỗ
+  warranty: string;          // BẮT BUỘC [PHIẾU], tối đa "5 năm" (xem mục 7)
+  colors?: string[];         // màu gỗ (phiếu nhắc "nhiều màu gỗ")
+  price?: number | null;     // VND. Không có giá thật thì null, hiển thị "Liên hệ báo giá"
+  availability: "co-san" | "dat-theo-yeu-cau" | "ca-hai"; // [PHIẾU] "Hàng có sẵn, nhận đặt theo yêu cầu"
+  wholesale?: boolean;       // có bán sỉ
+  installment?: boolean;     // áp dụng trả góp 0%
+  description?: string;
+};
+```
+
+> Giá, chất liệu và kích thước cụ thể của từng sản phẩm **chưa có trong phiếu** nên đều là [CHỜ XÁC NHẬN]. Xem quy định placeholder ở RULES R2.
+
+---
+
+## 6. Khách hàng mục tiêu [PHIẾU]
+
+- **Hộ gia đình ở An Giang** (Long Xuyên, Châu Đốc và các xã lân cận) đang **xây, sửa nhà** hoặc **sắm nội thất dịp Tết**.
+  - Họ quan tâm: **giá tốt**, **trả góp**, **giao và lắp tận nhà**.
+- **Nhóm mua sỉ:** thợ, đại lý, cửa hàng nhỏ.
+
+**Hệ quả với thiết kế** [ĐỀ XUẤT]:
+- Đặt giá/khuyến mãi, trả góp 0%, miễn phí giao và lắp ở vị trí nổi bật, xem được ngay mà không phải cuộn sâu.
+- Có lối vào riêng cho khách sỉ (vd nút "Mua sỉ / Đại lý" dẫn tới form hoặc Zalo).
+- Văn phong gần gũi, dễ hiểu, không dùng thuật ngữ khó. Đối tượng chủ yếu xem trên điện thoại.
+
+---
+
+## 7. Điểm mạnh / USP [PHIẾU] (dùng đúng số liệu, không làm tròn, không phóng đại)
+
+| USP | Nội dung chính xác | Lưu ý khi viết nội dung |
+|---|---|---|
+| Hệ thống cửa hàng | **2 cửa hàng** ở **Long Xuyên** và **Châu Đốc** | |
+| Uy tín Facebook | Page **19K người theo dõi**, **92% đề xuất** trên **28 đánh giá** | Ghi đúng "92% đề xuất (28 đánh giá)". Không đổi thành "5 sao", không viết "hàng nghìn đánh giá" |
+| Hàng hoá | **Hàng có sẵn**, **nhận đặt theo yêu cầu** | |
+| Bảo hành | **Bảo hành đến 5 năm** | Ghi "**đến** 5 năm" vì không phải mọi sản phẩm đều 5 năm. Không viết "bảo hành 5 năm" cho tất cả |
+| Vận chuyển | **Miễn phí vận chuyển và lắp đặt** | Phạm vi khu vực [CHỜ XÁC NHẬN] |
+| Thanh toán | **Trả góp 0%** | Điều kiện, kỳ hạn, đối tác [CHỜ XÁC NHẬN] |
+| Khuyến mãi Tết | Hoá đơn **trên 20 triệu giảm 3%**; **trên 30 triệu giảm 5%** | Xem mục 8.2 |
+
+---
+
+## 8. Chức năng bắt buộc [PHIẾU]
+
+| ID | Chức năng | Tiêu chí chấp nhận (dev phải đạt) |
+|---|---|---|
+| **FR-01** | **Form đặt đóng đồ gỗ theo yêu cầu** | Xem 8.1 |
+| **FR-02** | **Khối khuyến mãi Tết và trả góp** | Xem 8.2 |
+| **FR-03** | **Ảnh giao hàng thực tế** | Có section/gallery riêng gồm ảnh thật lấy từ folder Drive, xem được dạng lightbox, hiển thị tốt trên mobile. Không dùng ảnh stock thay cho ảnh giao hàng |
+| **FR-04** | **Bản đồ 2 cửa hàng** | Hiển thị **cả 2** cửa hàng (Long Xuyên, Châu Đốc), mỗi cửa hàng có địa chỉ, nút "Chỉ đường" mở Google Maps, nút gọi. Dữ liệu chưa có thì để placeholder [CHỜ XÁC NHẬN], không bịa địa chỉ |
+| **FR-05** | **Trang chi tiết sản phẩm** | Mỗi sản phẩm có trang riêng `/san-pham/[slug]` hiển thị đủ **ảnh (gallery), kích thước, chất liệu, bảo hành**, kèm CTA Gọi / Zalo / Đặt theo yêu cầu |
+
+### 8.1. FR-01: Form đặt đóng theo yêu cầu [ĐỀ XUẤT chi tiết]
+
+- Trường: Họ tên (bắt buộc), **SĐT/Zalo (bắt buộc, kiểm tra định dạng SĐT Việt Nam 10 số)**, Loại sản phẩm muốn đóng (chọn theo danh mục 5.1 + "Khác"), Kích thước mong muốn, Màu gỗ/chất liệu mong muốn, Ngân sách dự kiến (tuỳ chọn), Khu vực giao (tuỳ chọn), Ghi chú, Ảnh mẫu tham khảo (tuỳ chọn), Checkbox "Tôi là khách sỉ / đại lý" (tuỳ chọn).
+- Báo lỗi bằng tiếng Việt, ngay dưới từng trường.
+- Nơi nhận dữ liệu form **chưa có** [CHỜ XÁC NHẬN]. Bản demo được hiện màn hình cảm ơn, kèm nút Gọi / Zalo để khách liên hệ ngay. Trong code phải có `TODO(sale): nơi nhận form` (xem RULES R2).
+
+### 8.2. FR-02: Khuyến mãi Tết và trả góp
+
+- Nội dung bắt buộc: "Hoá đơn **trên 20 triệu giảm 3%**, **trên 30 triệu giảm 5%**", "**Trả góp 0%**", "**Miễn phí vận chuyển và lắp đặt**".
+- Mức giảm tính theo bậc, không cộng dồn:
+  - tổng ≤ 20.000.000đ: 0%
+  - 20.000.000đ < tổng ≤ 30.000.000đ: 3%
+  - tổng > 30.000.000đ: 5%
+  - "Trên" hiểu là **lớn hơn hẳn**. Đúng 20 triệu hoặc đúng 30 triệu là trường hợp biên [CHỜ XÁC NHẬN], tạm hiểu như trên.
+- Thời gian áp dụng khuyến mãi [CHỜ XÁC NHẬN]. Không tự ghi ngày kết thúc, không làm đồng hồ đếm ngược tới một ngày bịa ra.
+- Màu đỏ/vàng chỉ dùng cho khối này và các nhãn khuyến mãi (xem mục 9).
+- Nếu làm công cụ "ước tính giảm giá" thì phải theo đúng bậc trên và ghi rõ "giá tham khảo, liên hệ để có báo giá chính xác". [ĐỀ XUẤT, không bắt buộc]
+
+### 8.3. Chức năng KHÔNG yêu cầu (không tự làm nếu chưa được duyệt)
+
+- Giỏ hàng / thanh toán online: phiếu chỉ nêu làm ví dụ trong tên trường, không yêu cầu.
+- Đặt lịch, đăng nhập/tài khoản, đa ngôn ngữ, blog.
+
+---
+
+## 9. Thiết kế & phong cách [PHIẾU]
+
+- **Tông gỗ ấm (nâu, be/kem) trên nền trắng.**
+- **Điểm nhấn đỏ/vàng cho khuyến mãi.**
+- **Gần gũi, nhiều ảnh sản phẩm, dễ xem trên điện thoại.**
+
+### 9.1. Bảng màu (design tokens) [ĐỀ XUẤT, khai báo trong `app/globals.css` qua `@theme`]
+
+| Token | Mã màu | Dùng cho |
+|---|---|---|
+| `--color-background` | `#FFFFFF` | Nền chính (trắng). **Không** dùng dark mode |
+| `--color-foreground` | `#2B2118` | Chữ chính (nâu rất đậm, không dùng đen tuyền) |
+| `--color-wood-900` | `#4A2E1C` | Tiêu đề, footer, nút chính |
+| `--color-wood-700` | `#7A4B2A` | Nút chính, link, icon |
+| `--color-wood-500` | `#A9714A` | Viền nhấn, hover |
+| `--color-cream-200` | `#F3E9DC` | Nền section xen kẽ (be/kem) |
+| `--color-cream-100` | `#FAF5EE` | Nền card |
+| `--color-line` | `#EFE8DC` | Đường viền (đã có trong globals.css) |
+| `--color-promo-red` | `#C8102E` | **CHỈ** khuyến mãi: badge giảm giá, khối Tết |
+| `--color-promo-yellow` | `#F6B900` | **CHỈ** khuyến mãi: nhấn số %, nhãn "Trả góp 0%" |
+
+Đạt tương phản WCAG AA (≥ 4.5:1 với chữ thường). Không dùng chữ vàng trên nền trắng.
+
+**Quy tắc màu Tết & tương phản** [ĐÃ DUYỆT 21/12/2026]:
+
+| Cặp màu | Được dùng cho | Ghi chú |
+|---|---|---|
+| Nền đỏ `promo-red` → chữ **trắng** | Mọi chữ trong khối KM Tết | 5.9:1 |
+| Nền vàng `promo-yellow` → chữ **nâu đậm** `wood-900` | Chip "Trả góp 0%", nút "Gọi nhận ưu đãi" | ~8:1 |
+| Chữ vàng trên nền đỏ | **Chỉ** số % cỡ lớn (≥ 24px, hoặc ≥ 18.66px đậm) | 3.3:1, chỉ đạt AA với chữ lớn |
+| Chữ đỏ trên nền vàng | Chỉ chữ rất lớn | Tránh dùng |
+| `wood-500` | Viền ô nhập / chip chọn (4.08:1 ≥ 3:1) | **Không** dùng làm màu chữ |
+
+- Khối KM Tết **bật/tắt bằng dữ liệu**: `data/site.ts` → `tetPromo.enabled`. Tắt thì ẩn khối đỏ trang chủ, bậc giảm 3%/5%, chấm đỏ trên menu; nhãn menu đổi thành "Trả góp & mua sỉ". "Trả góp 0%" và "Miễn phí vận chuyển và lắp đặt" vẫn hiển thị (USP mục 7).
+
+### 9.5. Bộ style áp dụng toàn site [ĐÃ DUYỆT 21/12/2026]
+
+| Style | Áp dụng |
+|---|---|
+| Conversion-Optimized | CTA Gọi / Zalo / Đặt đóng trên mọi trang. **Không** đồng hồ đếm ngược |
+| Nature Distilled | Tông gỗ ấm nâu – kem, ảnh thật. **Không** hoạ tiết vân gỗ, chấm, grain |
+| Flat Design | Thẻ phẳng, viền 1px `line`, bóng rất nhẹ (chỉ thẻ trên nền kem). Không quầng sáng mờ, không 3D |
+| Social Proof-Focused | 19K, "92% đề xuất (28 đánh giá)", ảnh giao hàng thật |
+| Bento Box Grid | Chỉ cho 5 danh mục (Combo phòng ngủ ô lớn nhất 2×2) và gallery ảnh giao hàng. Danh mục không có sản phẩm tự ẩn, lưới tự cân. Dải USP là dải chữ phẳng chia bằng đường kẻ, không phải thẻ |
+| Micro-interactions | Nhấn co 3% (`.press`), thẻ bấm được nhấc nhẹ khi hover (`.lift`, chỉ thiết bị có chuột), ảnh phóng 1.04, chip chọn kích thước / màu gỗ, xem trước ảnh tải lên trong form, kết quả ước tính nảy nhẹ khi đổi |
+| Accessible & Ethical | Chữ nội dung ≥ 16px, vùng chạm ≥ 44px, focus 3px rõ (trắng trên nền tối), viền ô nhập ≥ 3:1, tôn trọng `prefers-reduced-motion` |
+
+Tránh: 3D, Skeuomorphism, Editorial Grid, Vibrant & Block-based, Vintage Analog, Anti-Polish, Organic Biophilic.
+
+**Chống "AI slop"** [ĐÃ DUYỆT 21/12/2026]: không eyebrow nhỏ lặp lại tiêu đề; không hàng thẻ icon-tiêu đề-mô tả giống hệt nhau (dùng danh sách, đường kẻ, chữ); không chip/badge nổi trên tiêu đề hoặc ảnh hero; không ảnh bay/chồng lớp, thẻ nổi, mảng blob trang trí; không hộp số liệu to-nhỏ thay cho nội dung; không lặp cùng một nhãn trên mọi thẻ; không khung lồng khung. Số liệu uy tín trình bày bằng chữ, đúng nguyên văn mục 7.
+
+### 9.2. Typography [ĐỀ XUẤT]
+
+- Font phải hỗ trợ **subset `vietnamese`**, ví dụ `Be Vietnam Pro` hoặc `Inter` qua `next/font/google` với `subsets: ["latin", "vietnamese"]`.
+- Cỡ chữ thân bài trên mobile ≥ 16px.
+
+### 9.3. Mobile-first [PHIẾU: "dễ xem trên điện thoại"]
+
+- Thiết kế từ 360px trở lên, sau đó mới tới tablet/desktop.
+- Thanh liên hệ dính đáy màn hình trên mobile: **Gọi | Zalo | Đặt đóng**. [ĐỀ XUẤT]
+- Vùng chạm ≥ 44×44px. Không có cuộn ngang.
+
+---
+
+### 9.4. Khoảng cách & bố cục trang chủ [ĐÃ DUYỆT — brief thiết kế 21/12/2026]
+
+| # | Section | Tiêu đề | Nội dung | Padding dọc (PC / Mobile) | Nền |
+|---|---|---|---|---|---|
+| 1 | Hero (vừa 1 màn hình) | 8–12 chữ | 18–24 chữ + 2 CTA + "Mua sỉ / Đại lý" | full màn hình | Trắng |
+| 2 | Dải USP | — | 6 cụm, mỗi cụm 3–5 chữ | 40 / 32px | Kem `#F3E9DC` |
+| 3 | 5 danh mục | 4–7 chữ | Tên danh mục + số mẫu | 96 / 60px | Trắng |
+| 4 | Sản phẩm nổi bật | 4–7 chữ | Tên · Giá/Liên hệ · Trả góp | 96 / 60px | Kem nhạt `#FAF5EE` |
+| 5 | KM Tết & trả góp (FR-02) | 6–9 chữ | 3% / 5% + 0% + ước tính | 88 / 56px | Đỏ `#C8102E` |
+| 6 | Ảnh giao hàng (FR-03) | 5–8 chữ | Chú thích ngắn trên ảnh, bấm để phóng lớn | 96 / 60px | Trắng |
+| 7 | Đánh giá Facebook | 4–7 chữ | 19K · 92% · 28 đánh giá | 72 / 48px | Kem |
+| 8 | 2 cửa hàng (FR-04) | 4–7 chữ | Bản đồ + Chỉ đường + Gọi | 88 / 56px | Trắng |
+| 9 | Footer | Logo TP | 25–35 chữ liên hệ + 2 cửa hàng | 56 / 44px | Nâu `#4A2E1C` |
+
+Các mốc khoảng cách chung và quy tắc chữ / khoảng trống: xem RULES R5.8–R5.12.
+
+## 10. Sơ đồ trang (sitemap) [ĐỀ XUẤT]
+
+| Route | Trang | Phục vụ yêu cầu |
+|---|---|---|
+| `/` | Trang chủ: hero, USP, danh mục, sản phẩm nổi bật, **khối KM Tết + trả góp**, ảnh giao hàng, đánh giá FB, 2 cửa hàng, CTA | Mục 4, 6, 7, FR-02, FR-03, FR-04 |
+| `/san-pham` | Danh sách sản phẩm, lọc theo danh mục | Mục 5 |
+| `/san-pham/[slug]` | **Chi tiết sản phẩm** | FR-05 |
+| `/dong-do-theo-yeu-cau` | Giới thiệu dịch vụ + **form đặt đóng** | Mục 5.4, FR-01 |
+| `/khuyen-mai` | Chi tiết **KM Tết + trả góp 0%** + mua sỉ | FR-02, mục 5.5 |
+| `/cua-hang` | **Bản đồ 2 cửa hàng** + liên hệ | FR-04 |
+
+Header: logo, menu, nút gọi. Footer: SĐT/Zalo, Facebook, 2 cửa hàng.
+
+---
+
+## 11. Câu hỏi mở cần sale xác nhận
+
+| # | Câu hỏi | Ảnh hưởng tới |
+|---|---|---|
+| Q1 | Hạn giao demo? ("SALE GHI HẠN") | Lịch làm |
+| Q2 | Khách đã đồng ý xem demo chưa? | Ưu tiên |
+| Q3 | Danh mục cụ thể đồ gỗ phòng khách / phòng ăn? | Mục 5.1 |
+| Q4 | Địa chỉ, giờ mở cửa, link Maps của **cả 2** cửa hàng (link hiện có là cửa hàng nào?) | FR-04 |
+| Q5 | Giá, kích thước, chất liệu, bảo hành từng sản phẩm | FR-05 |
+| Q6 | Thời gian áp dụng KM Tết; trường hợp hoá đơn đúng 20/30 triệu | FR-02 |
+| Q7 | Điều kiện trả góp 0% (kỳ hạn, đối tác, hồ sơ) | FR-02 |
+| Q8 | Phạm vi miễn phí vận chuyển và lắp đặt (khu vực nào?) | Mục 7 |
+| Q9 | Form gửi về đâu (Zalo, email, Google Sheet…)? | FR-01 |
+| Q10 | Người liên hệ (tên) | Mục 2 |
+| Q11 | Chính sách giá sỉ (điều kiện số lượng?) | Mục 5.5 |
+| Q12 | Xác nhận link logo đúng (`1f-fXpAy…` hay `1ffXpAy…`) | Mục 3 |
+
+Khi sale trả lời: cập nhật bảng này (ghi câu trả lời + ngày), cập nhật mục tương ứng, rồi cập nhật file dữ liệu trong code.
+
+---
+
+## 12. Nhật ký thay đổi yêu cầu
+
+| Ngày | Người yêu cầu | Thay đổi | Mục ảnh hưởng |
+|---|---|---|---|
+| 21/12/2026 | Dev | Tạo tài liệu từ Phiếu DEV 109 | Toàn bộ |
+| 21/12/2026 | Chủ dự án | Brief thiết kế: bảng màu, font, khoảng cách section, 6 trang, Hero vừa 1 màn hình, không rớt 1 chữ cuối dòng, không khoảng trống thừa | 9.4, RULES R5.8–R5.12 |
+| 21/12/2026 | Dev | Dựng đủ 6 trang theo mục 10. Toàn bộ ảnh dùng ảnh thật trong kho, không tạo ảnh mới. Bàn học / bàn trang điểm / giường tầng (không thuộc 5 danh mục) đưa vào gallery "Mẫu tham khảo" ở trang Đóng theo yêu cầu. Link Maps trên phiếu tạm gán cho Long Xuyên (Q4) | 5.1, 8, 10 |
+| 21/12/2026 | Chủ dự án | Áp dụng bộ style (9.5) và quy tắc màu Tết (9.1) cho mọi section 6 trang: bỏ texture, thẻ phẳng, bento danh mục + USP, micro-interactions, viền ô nhập ≥ 3:1, cờ `tetPromo.enabled` bật/tắt KM Tết | 9.1, 9.5, FR-01, FR-02, FR-05, RULES R5.13–R5.14 |
+| 21/12/2026 | Chủ dự án | Rà soát "AI slop" toàn bộ section 6 trang: hero ảnh thật thẳng hàng (bỏ collage/badge/hộp số liệu), bỏ eyebrow, đổi thẻ icon thành danh sách/đường kẻ, Facebook ghép "92% đề xuất (28 đánh giá)" đúng nguyên văn, CTA cuối trang phẳng | 9.5, RULES R5.13 |
