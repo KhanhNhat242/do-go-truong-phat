@@ -13,13 +13,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <UspStrip />
+      {/* <UspStrip /> */}
       <CategoryGrid />
       <FeaturedProducts />
       {/* FR-02: khối KM Tết bật/tắt bằng dữ liệu (data/site.ts → tetPromo.enabled) */}
       {tetPromo.enabled && <PromoBlock />}
       <DeliverySection />
-      <FacebookProof />
+      {/* <FacebookProof /> */}
       <StoresSection />
     </>
   );

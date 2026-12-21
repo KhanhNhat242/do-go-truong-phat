@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/layout/PageHero";
+import { PromoHero } from "@/components/promo/PromoHero";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PromoCalculator } from "@/components/promo/PromoCalculator";
 import { CheckIcon, PhoneIcon, ZaloIcon } from "@/components/ui/Icons";
@@ -41,26 +42,28 @@ const wholesaleFor = [
 export default function PromoPage() {
   return (
     <>
-      <PageHero
-        tone={tetPromo.enabled ? "promo" : "image"}
-        image={tetPromo.enabled ? undefined : banners.showroom}
-        title={tetPromo.enabled ? "Khuyến mãi Tết – giảm đến 5% hoá đơn" : "Trả góp 0%, giao lắp miễn phí, bán sỉ"}
-        description={
-          tetPromo.enabled
-            ? `${tier1.label} giảm ${tier1.percent}%, ${tier2.label.toLowerCase()} giảm ${tier2.percent}%. ${tetPromo.installment}, ${tetPromo.freeShipping.toLowerCase()}.`
-            : `${tetPromo.installment}, ${tetPromo.freeShipping.toLowerCase()}. Bán sỉ và lẻ cho thợ, đại lý, cửa hàng nhỏ.`
-        }
-        crumbs={[{ href: "/", label: "Trang chủ" }, { label: promoNavLabel }]}
-      >
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href={site.phone.tel} variant={tetPromo.enabled ? "promo" : "light"} size="lg">
-            <PhoneIcon className="size-5" /> Gọi nhận ưu đãi
-          </ButtonLink>
-          <ButtonLink href="#mua-si" variant="ghost-light" size="lg">
-            Chính sách mua sỉ
-          </ButtonLink>
-        </div>
-      </PageHero>
+      {tetPromo.enabled ? (
+        <PromoHero image={banners.showroom} crumbs={[{ href: "/", label: "Trang chủ" }, { label: promoNavLabel }]} />
+      ) : (
+        <PageHero
+          tone="light"
+          image={banners.showroom}
+          imagePosition="center 72%"
+          heightClass="min-h-[498px] min-[390px]:min-h-[462px] sm:min-h-[416px] lg:min-h-[492px]"
+          title="Trả góp 0%, giao lắp miễn phí, bán sỉ"
+          description={`${tetPromo.installment}, ${tetPromo.freeShipping.toLowerCase()}. Bán sỉ và lẻ cho thợ, đại lý, cửa hàng nhỏ.`}
+          crumbs={[{ href: "/", label: "Trang chủ" }, { label: promoNavLabel }]}
+        >
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href={site.phone.tel} size="lg">
+              <PhoneIcon className="size-5" /> Gọi nhận ưu đãi
+            </ButtonLink>
+            <ButtonLink href="#mua-si" variant="outline" size="lg">
+              Chính sách mua sỉ
+            </ButtonLink>
+          </div>
+        </PageHero>
+      )}
 
       {/* Bậc giảm + công cụ ước tính — chỉ khi KM Tết đang bật */}
       {tetPromo.enabled && (
@@ -146,14 +149,7 @@ export default function PromoPage() {
             <p className="mt-3 text-base text-muted sm:text-[17px]">
               {noOrphan("Trường Phát bán sỉ và lẻ, có hàng sẵn và nhận đặt đóng số lượng. Liên hệ để nhận báo giá sỉ theo số lượng cụ thể.")}
             </p>
-            <ul className="mt-5 space-y-2.5 text-[15px] sm:text-base">
-              {[`${stats.storeCount} cửa hàng Long Xuyên & Châu Đốc`, "Hàng có sẵn, nhận đặt theo yêu cầu", tetPromo.freeShipping].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <CheckIcon className="mt-1 size-4 shrink-0 text-wood-700" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+
             <div className="mt-7 flex flex-wrap gap-3">
               <ButtonLink href={site.zalo} size="lg">
                 <ZaloIcon className="size-6" /> Nhắn Zalo báo giá sỉ
@@ -179,7 +175,7 @@ export default function PromoPage() {
         </Container>
       </section>
 
-      <CtaBand title={tetPromo.enabled ? "Sắm đồ gỗ đón Tết, gọi ngay để nhận ưu đãi" : undefined} />
+      {/* <CtaBand title={tetPromo.enabled ? "Sắm đồ gỗ đón Tết, gọi ngay để nhận ưu đãi" : undefined} /> */}
     </>
   );
 }

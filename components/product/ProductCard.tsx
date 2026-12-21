@@ -33,7 +33,8 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           </Link>
         </h3>
         <p className="mt-1 text-[14px] text-muted">{noOrphan(getCategory(product.category).shortName)}</p>
-        <p className="mt-auto flex flex-col gap-0.5 pt-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-2">
+        {/* Mobile + tablet (< 1024px): ẩn dòng giá / trả góp cho thẻ gọn (yêu cầu chủ dự án 21/12/2026) */}
+        <p className="mt-auto hidden flex-col gap-0.5 pt-3 lg:flex lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-2">
           <span className="text-base font-bold text-wood-900">
             {product.price ? formatVND(product.price) : PENDING.price}
           </span>

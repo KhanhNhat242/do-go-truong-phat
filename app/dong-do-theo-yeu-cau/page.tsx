@@ -1,11 +1,11 @@
 // /dong-do-theo-yeu-cau — Quy trình + Form đặt đóng (FR-01, REQUIREMENTS 5.4)
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { banners, customGallery, site, stats, tetPromo } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/layout/PageHero";
+import { StepTimeline } from "@/components/ui/StepTimeline";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { CustomOrderForm } from "@/components/forms/CustomOrderForm";
 import { CheckIcon, HammerIcon, PhoneIcon, ZaloIcon } from "@/components/ui/Icons";
@@ -39,13 +39,15 @@ export default function CustomOrderPage() {
         title="Đóng đồ gỗ theo yêu cầu"
         description="Giường, tủ, bàn thờ, bàn học, kệ... đóng theo đúng kích thước và màu gỗ gia đình mong muốn."
         image={banners.workshop}
+        tone="light"
+        imagePosition="center 78%"
         crumbs={[{ href: "/", label: "Trang chủ" }, { label: "Đóng theo yêu cầu" }]}
       >
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="#dat-dong" variant="light" size="lg">
+          <ButtonLink href="#dat-dong" size="lg">
             <HammerIcon className="size-5" /> Điền form đặt đóng
           </ButtonLink>
-          <ButtonLink href={site.phone.tel} variant="ghost-light" size="lg">
+          <ButtonLink href={site.phone.tel} variant="outline" size="lg">
             <PhoneIcon className="size-5" /> {site.phone.display}
           </ButtonLink>
         </div>
@@ -55,20 +57,7 @@ export default function CustomOrderPage() {
       <section aria-labelledby="quy-trinh-title" className="bg-white py-15 md:py-20 lg:py-24">
         <Container>
           <SectionHeading id="quy-trinh-title" title="Đặt đóng theo 4 bước" />
-          <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map(({ title, text }, i) => (
-              <li
-                key={title}
-                data-reveal="up"
-                style={{ "--reveal-delay": `${i * 100}ms` } as CSSProperties}
-                className="border-t-2 border-wood-900 pt-5"
-              >
-                <p className="text-[15px] font-semibold text-wood-700">Bước {i + 1}</p>
-                <h3 className="mt-1 text-xl font-bold text-wood-900">{title}</h3>
-                <p className="mt-2 text-base text-muted">{noOrphan(text)}</p>
-              </li>
-            ))}
-          </ol>
+          <StepTimeline steps={steps} />
         </Container>
       </section>
 
@@ -115,7 +104,7 @@ export default function CustomOrderPage() {
           <SectionHeading
             id="mau-title"
             title="Một số mẫu Trường Phát đã làm"
-            description="Bàn học, bàn trang điểm, giường tầng, kệ, tủ... Gửi ảnh mẫu tương tự để được tư vấn."
+            align="center"
           />
           <GalleryGrid items={customGallery} visible={8} layout="grid" />
         </Container>

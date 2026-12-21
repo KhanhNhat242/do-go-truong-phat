@@ -1,69 +1,92 @@
 // FR-02 — Khối khuyến mãi Tết & trả góp. Nền đỏ chỉ dùng ở đây (RULES R5.2).
-import type { CSSProperties } from "react";
+// Hai tấm vé xếp so le, nổi bồng bềnh trên nền đỏ (FloatingTickets + PromoTicket): cả tấm vé là liên kết.
+// - Vé 1: bậc giảm KM Tết → gọi điện nhận ưu đãi.
+// - Vé 2: trả góp 0% + miễn phí vận chuyển và lắp đặt → chat Zalo.
+// Số liệu lấy từ data/site.ts (tetPromo, site); không ghi thời hạn / điều kiện chưa xác nhận (Q6, Q7, Q8).
 import { site, tetPromo } from "@/data/site";
 import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
-import { CardIcon, PhoneIcon, TruckIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, TruckIcon } from "@/components/ui/Icons";
 import { noOrphan } from "@/lib/text";
-import { PromoCalculator } from "./PromoCalculator";
+import { PromoTicket } from "./PromoTicket";
+import { FloatingTickets } from "./FloatingTickets";
+
+const ticketLink =
+  "press grid focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 export function PromoBlock({ showMoreLink = true }: { showMoreLink?: boolean }) {
+  const [t1, t2] = tetPromo.tiers;
+  // "Miễn phí vận chuyển và lắp đặt" → 2 vế quanh icon xe giao hàng
+  const [shipA, shipB] = tetPromo.freeShipping.split(" và ");
+
   return (
     <section
       id="khuyen-mai-tet"
       aria-labelledby="km-tet-title"
-      className="relative overflow-hidden bg-promo-red py-14 text-white lg:py-22"
+      className="relative overflow-x-clip bg-promo-red py-14 text-white lg:py-22"
     >
-      <Container className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 xl:gap-24">
-        <div>
-          <h2 id="km-tet-title" data-reveal="up" className="text-[30px] font-extrabold leading-[1.15] tracking-[-0.015em] sm:text-[38px] lg:text-[46px]">
-            {noOrphan(`${tetPromo.title}: mua càng nhiều, giảm càng nhiều`)}
-          </h2>
+      <Container>
+        <SectionHeading
+          id="km-tet-title"
+          title={`${tetPromo.title}: mua càng nhiều, giảm càng nhiều`}
+          tone="light"
+          align="center"
+        />
 
-          <div className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-4 lg:mt-9">
-            {tetPromo.tiers.map((t, i) => (
-              <div
-                key={t.percent}
-                data-reveal="zoom"
-                style={{ "--reveal-delay": `${i * 120}ms` } as CSSProperties}
-                className="rounded-[12px] bg-promo-red-dark p-4 sm:p-6"
-              >
-                <p className="text-[15px] font-medium text-white sm:text-base">{t.label}</p>
-                <p className="mt-1 flex items-baseline gap-1.5 font-extrabold">
-                  <span className="text-[15px] text-white sm:text-lg">Giảm</span>
-                  <span className="text-[44px] leading-none tracking-tight text-promo-yellow sm:text-[64px]">{t.percent}%</span>
-                </p>
-              </div>
-            ))}
-          </div>
+        <FloatingTickets
+          tickets={[
+            <a
+              key="km"
+              href={site.phone.tel}
+              aria-label={`Gọi ${site.phone.display} nhận ưu đãi Tết: ${t1.label.toLowerCase()} giảm ${t1.percent}%, ${t2.label.toLowerCase()} giảm ${t2.percent}%`}
+              className={ticketLink}
+            >
+              <PromoTicket
+                id="ve-km-tet"
+                side={tetPromo.title}
+                caption="Hoá đơn càng lớn"
+                title={`Giảm ${t1.percent}% & ${t2.percent}%`}
+                info={[
+                  <span key="a">
+                    {noOrphan(t1.label)} <b className="text-promo-red">−{t1.percent}%</b>
+                  </span>,
+                  <span key="b">
+                    {noOrphan(t2.label)} <b className="text-promo-red">−{t2.percent}%</b>
+                  </span>,
+                ]}
+                mid="&"
+                foot={noOrphan("Không cộng dồn. Gọi ngay để nhận ưu đãi")}
+                sealRing={`${tetPromo.installment} • ${tetPromo.freeShipping} • `}
+                sealText={["Ưu đãi", "Tết"]}
+                stubNote={site.phone.display}
+              />
+            </a>,
+            <a
+              key="tra-gop"
+              href={site.zalo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat Zalo ${site.phone.display}: ${tetPromo.installment}, ${tetPromo.freeShipping.toLowerCase()}`}
+              className={ticketLink}
+            >
+              <PromoTicket
+                id="ve-tra-gop"
+                side="Mua sỉ & lẻ"
+                caption="Thanh toán nhẹ nhàng"
+                title={tetPromo.installment}
+                info={[noOrphan(shipA), noOrphan(`và ${shipB}`)]}
+                mid={<TruckIcon />}
+                foot={noOrphan("Chat Zalo để được tư vấn và báo giá")}
+                sealRing={`${site.name} • Long Xuyên • Châu Đốc • `}
+                sealText={["Chat", "Zalo"]}
+                stubNote={site.phone.display}
+              />
+            </a>,
+          ]}
+        />
 
-          <ul className="mt-6 flex flex-wrap gap-2.5" data-reveal="up">
-            <li className="inline-flex min-h-10 items-center gap-2 rounded-full bg-promo-yellow px-4 text-[15px] font-bold text-wood-900">
-              <CardIcon className="size-[18px]" /> {tetPromo.installment}
-            </li>
-            <li className="inline-flex min-h-10 items-center gap-2 rounded-full bg-promo-yellow px-4 text-[15px] font-bold text-wood-900">
-              <TruckIcon className="size-[18px]" /> {tetPromo.freeShipping}
-            </li>
-          </ul>
-          <p className="mt-4 text-[15px] text-white" data-reveal="up">
-            {noOrphan("Mức giảm không cộng dồn. Thời gian áp dụng và điều kiện trả góp: vui lòng liên hệ cửa hàng.")}
-          </p>
 
-          <div className="mt-7 flex flex-wrap gap-3" data-reveal="up">
-            <ButtonLink href={site.phone.tel} variant="promo" size="lg">
-              <PhoneIcon className="size-5" /> Gọi nhận ưu đãi
-            </ButtonLink>
-            {showMoreLink && (
-              <ButtonLink href="/khuyen-mai" variant="ghost-light" size="lg">
-                Xem chi tiết khuyến mãi
-              </ButtonLink>
-            )}
-          </div>
-        </div>
-
-        <div data-reveal="right" className="lg:justify-self-end lg:w-full lg:max-w-[460px]">
-          <PromoCalculator />
-        </div>
       </Container>
     </section>
   );

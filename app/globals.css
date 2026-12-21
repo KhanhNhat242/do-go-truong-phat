@@ -269,6 +269,173 @@ body {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+/* ===== Danh mục trang chủ (CategoryShowcase): chuyển danh mục khi cuộn (scroll-driven) ===== */
+/* Chữ / ảnh nhỏ của danh mục mới trượt từ trái sang phải */
+@keyframes cat-text-in {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cat-text-in {
+  animation: cat-text-in 0.7s var(--ease-out-soft) both;
+}
+
+/* Ảnh lớn: ảnh mới trượt từ trái vào, sau đó phóng to dần */
+@keyframes cat-img-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cat-img-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.cat-img {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Ảnh đang chọn hiện ngay (không mờ dần) để khớp lúc ảnh bay hạ cánh; ảnh cũ mờ dần phía dưới */
+.cat-img.is-active {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+}
+
+/* Mobile / nhảy nhiều nấc: ảnh mới trượt từ trái vào rồi phóng to */
+.cat-img.is-active.cat-anim {
+  animation: cat-img-in 0.8s var(--ease-out-soft) both;
+}
+
+.cat-img.is-active img {
+  animation: cat-img-zoom 2.4s var(--ease-out-soft) 0.15s both;
+}
+
+/* Dòng đang chọn trong danh sách bên phải trượt nhẹ sang phải */
+.cat-row.is-active .cat-row-title {
+  animation: cat-text-in 0.6s var(--ease-out-soft) both;
+}
+
+/* ===== Vé KM Tết (FloatingTickets): nổi bồng bềnh + rê chuột đưa vé ra giữa màn hình ===== */
+/* Khung vé: 4 góc cắt lõm thật (trong suốt) để vé chồng lên nhau / lên nền vẫn đúng hình */
+.ticket-cut {
+  --r: 10px;
+  mask:
+    radial-gradient(circle var(--r) at top left, transparent 98%, black) top left,
+    radial-gradient(circle var(--r) at top right, transparent 98%, black) top right,
+    radial-gradient(circle var(--r) at bottom left, transparent 98%, black) bottom left,
+    radial-gradient(circle var(--r) at bottom right, transparent 98%, black) bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+}
+
+@container (min-width: 32rem) {
+  .ticket-cut {
+    --r: 12px;
+  }
+}
+
+/* Nhấp nhô + nghiêng + lắc ngang rất nhẹ như trên mặt nước; 2 vé lệch nhịp */
+@keyframes ticket-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.7deg);
+  }
+  25% {
+    transform: translate3d(3px, -8px, 0) rotate(0.2deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(0.9deg);
+  }
+  75% {
+    transform: translate3d(-3px, -6px, 0) rotate(0.1deg);
+  }
+}
+
+.ticket-float {
+  animation: ticket-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ticket-slot:nth-child(2) .ticket-float {
+  animation-duration: 7.8s;
+  animation-delay: -3.2s;
+}
+
+.ticket-focus {
+  transition:
+    transform 0.7s var(--ease-out-soft),
+    opacity 0.4s ease;
+}
+
+/* Vé đang được rê chuột / focus: dời vào giữa màn hình (--tx, --ty do JS tính) và phóng to nhẹ */
+.ticket-slot.is-focus {
+  z-index: 30;
+}
+
+.ticket-slot.is-focus .ticket-float {
+  animation-play-state: paused;
+}
+
+.ticket-slot.is-focus .ticket-focus {
+  transform: translate3d(var(--tx, 0), var(--ty, 0), 0) scale(1.08);
+}
+
+/* Vé còn lại lùi xuống */
+.ticket-list:has(.is-focus) .ticket-slot:not(.is-focus) .ticket-focus {
+  transform: scale(0.95);
+  opacity: 0.6;
+}
+
+/* Hero: huy hiệu KM nổi bồng bềnh như trên mặt nước (nhấp nhô + nghiêng qua lại + dạt ngang rất nhẹ) */
+@keyframes badge-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate3d(2px, -6px, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(4deg);
+  }
+  75% {
+    transform: translate3d(-2px, -4px, 0) rotate(-1deg);
+  }
+}
+
+.badge-bob {
+  animation: badge-bob 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Hero: ảnh lớn dịch nhẹ theo con trỏ chuột (--hx, --hy ∈ [-1, 1] do HeroParallax đặt).
+   Chỉ dịch ảnh bên trong khung cắt cung tròn, khung giữ nguyên. Phóng 1.06 để mép ảnh không lộ khi dịch. */
+@media (hover: hover) and (pointer: fine) {
+  .hero-parallax {
+    transform: translate3d(calc(var(--hx, 0) * -14px), calc(var(--hy, 0) * -10px), 0) scale(1.06);
+    transition: transform 0.9s var(--ease-out-soft);
+    will-change: transform;
+  }
+}
+
 @keyframes lightbox-fade {
   from {
     opacity: 0;
@@ -311,9 +478,28 @@ body {
 
   .lightbox-fade,
   .animate-hero-in,
+  .cat-text-in,
+  .cat-img.is-active.cat-anim,
+  .cat-img.is-active img,
+  .cat-row.is-active .cat-row-title,
   .value-pop,
   .chip-check {
     animation: none;
+  }
+
+  .ticket-float,
+  .badge-bob {
+    animation: none;
+  }
+
+  .hero-parallax {
+    transform: none;
+    transition: none;
+  }
+
+  .ticket-slot.is-focus .ticket-focus,
+  .ticket-list:has(.is-focus) .ticket-slot:not(.is-focus) .ticket-focus {
+    transform: none;
   }
 
   .press:active,

@@ -117,6 +117,12 @@ export const deliveryGallery: GalleryItem[] = [
   { src: "/images/delivery/giuong-go-trong-phong-ngu-khach.webp", width: 1200, height: 1600, alt: "Giường gỗ đặt trong phòng ngủ của khách", caption: "Giường gỗ trong phòng ngủ khách" },
 ];
 
+/**
+ * Thứ tự ảnh cho cụm ảnh so le ở trang chủ (components/gallery/CollageGallery.tsx):
+ * ô dọc nhận ảnh dọc, ô ngang / vuông nhận ảnh ngang. Chỉ đổi thứ tự, không thêm ảnh.
+ */
+export const deliveryCollage: GalleryItem[] = [3, 11, 2, 7, 1, 5, 8, 4, 0, 9, 6, 10].map((i) => deliveryGallery[i]);
+
 /** Mẫu đã đóng / bán lẻ ngoài 5 danh mục — dùng cho trang Đóng theo yêu cầu */
 export const customGallery: GalleryItem[] = [
   { src: "/images/custom/ban-hoc-kem-ke-sach.webp", width: 960, height: 1280, alt: "Bàn học gỗ kèm kệ sách", caption: "Bàn học kèm kệ sách" },
@@ -135,10 +141,18 @@ export const banners = {
   workshop: { src: "/images/banners/trung-bay-do-tho.webp", width: 2000, height: 1500, alt: "Khu trưng bày đồ gỗ chạm khắc" },
 } as const;
 
+/**
+ * Ảnh Hero: ảnh lớn bên phải (chủ dự án cung cấp 21/12/2026; gốc: public/images/library/hero-phong-khach-sofa-go.png).
+ * TODO(sale): ảnh có biển SĐT "0327.686.613" trên bàn, khác SĐT trên phiếu (093 126 85 43) — cần xác nhận
+ * đây là ảnh thật của cửa hàng và SĐT nào đúng, hoặc xin ảnh không có biển SĐT.
+ */
 export const hero = {
-  main: { src: "/images/hero/giuong-go-hoc-keo.webp", width: 1280, height: 1280, alt: "Giường gỗ có hộc kéo trong phòng ngủ sáng sủa" },
-  second: { src: "/images/hero/giuong-hien-dai.webp", width: 900, height: 1200, alt: "Giường gỗ hiện đại đầu giường sọc trắng" },
-  third: { src: "/images/hero/ban-an-mat-kinh.webp", width: 772, height: 1200, alt: "Bộ bàn ăn gỗ mặt kính" },
+  main: {
+    src: "/images/hero/phong-khach-sofa-go.webp",
+    width: 1402,
+    height: 1122,
+    alt: "Phòng khách bộ sofa gỗ tự nhiên bọc nệm da nâu, tường biển hiệu Đồ Gỗ Trường Phát",
+  },
 } as const;
 
 export const logo = { src: "/images/logo/logo-tp.png", width: 512, height: 512 } as const;
