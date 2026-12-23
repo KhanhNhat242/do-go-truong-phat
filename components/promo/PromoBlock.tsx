@@ -26,7 +26,10 @@ export function PromoBlock({ showMoreLink = true }: { showMoreLink?: boolean }) 
     <section
       id="khuyen-mai-tet"
       aria-labelledby="km-tet-title"
-      className="relative isolate overflow-x-clip bg-promo-red py-14 text-white lg:py-22"
+      // Vé đang phóng (.is-focus) dời vào giữa màn hình, có thể tràn sang section kề bên. Section này là một stacking
+      // context (isolate) nên z-index của vé chỉ có tác dụng bên trong: nâng cả section lên trên các section khác
+      // (vẫn dưới header z-40) trong lúc có vé đang phóng, để vé không bị section sau đè lên.
+      className="relative isolate z-0 overflow-x-clip bg-promo-red py-14 text-white has-[.is-focus]:z-30 lg:py-22"
     >
       {/* Ảnh nền trang trí (không mang thông tin → alt rỗng) */}
       <Image
