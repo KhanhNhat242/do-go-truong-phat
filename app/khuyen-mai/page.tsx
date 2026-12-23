@@ -43,7 +43,7 @@ export default function PromoPage() {
   return (
     <>
       {tetPromo.enabled ? (
-        <PromoHero image={banners.showroom} crumbs={[{ href: "/", label: "Trang chủ" }, { label: promoNavLabel }]} />
+        <PromoHero crumbs={[{ href: "/", label: "Trang chủ" }, { label: promoNavLabel }]} />
       ) : (
         <PageHero
           tone="light"

@@ -2,8 +2,10 @@
 // Hai tấm vé xếp so le, nổi bồng bềnh trên nền đỏ (FloatingTickets + PromoTicket): cả tấm vé là liên kết.
 // - Vé 1: bậc giảm KM Tết → gọi điện nhận ưu đãi.
 // - Vé 2: trả góp 0% + miễn phí vận chuyển và lắp đặt → chat Zalo.
+// Ảnh nền: lụa đỏ + cành hoa mai vàng (banners.tetBackground, chủ dự án cung cấp 23/12/2026), nền đỏ giữ làm màu dự phòng.
 // Số liệu lấy từ data/site.ts (tetPromo, site); không ghi thời hạn / điều kiện chưa xác nhận (Q6, Q7, Q8).
-import { site, tetPromo } from "@/data/site";
+import Image from "next/image";
+import { banners, site, tetPromo } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -24,8 +26,21 @@ export function PromoBlock({ showMoreLink = true }: { showMoreLink?: boolean }) 
     <section
       id="khuyen-mai-tet"
       aria-labelledby="km-tet-title"
-      className="relative overflow-x-clip bg-promo-red py-14 text-white lg:py-22"
+      className="relative isolate overflow-x-clip bg-promo-red py-14 text-white lg:py-22"
     >
+      {/* Ảnh nền trang trí (không mang thông tin → alt rỗng) */}
+      <Image
+        src={banners.tetBackground.src}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-10 object-cover object-[30%_50%]"
+      />
+      {/* Lớp đỏ đậm mờ dần ở phần trên: tiêu đề chữ trắng không chìm vào cành hoa trắng của ảnh */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[45%] bg-linear-to-b from-promo-red-dark/80 via-promo-red-dark/45 to-transparent"
+      />
       <Container>
         <SectionHeading
           id="km-tet-title"

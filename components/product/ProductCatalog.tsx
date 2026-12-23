@@ -196,9 +196,10 @@ export function CatalogView({ filters = EMPTY, onChange }: { filters?: Filters; 
     <>
       {/* Hàng trên: tiêu đề + số kết quả + sắp xếp */}
       <div className="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between lg:pb-6">
-        <h1 className="text-[28px] font-bold leading-[1.15] tracking-[-0.015em] text-wood-900 sm:text-[34px] lg:text-[40px]">
-          {noOrphan("Sản phẩm đồ gỗ")}
-        </h1>
+        {/* H1 nằm ở banner CatalogHero (R9.3: mỗi trang một h1) */}
+        <h2 className="text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-wood-900 sm:text-[30px] lg:text-[34px]">
+          {noOrphan("Tất cả mẫu đồ gỗ")}
+        </h2>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p aria-live="polite" className="text-[14px] text-muted sm:text-[15px]">
             {all.length > 0 ? (

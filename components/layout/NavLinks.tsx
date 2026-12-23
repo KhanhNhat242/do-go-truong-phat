@@ -18,10 +18,10 @@ export function NavLinks() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`press relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold xl:px-4 ${
-                  active ? "bg-cream-200 text-wood-900" : "text-foreground/80 hover:bg-cream-100 hover:text-wood-900"
+                  active ? "bg-cream-200 text-wood-900" : "text-foreground/80 hover:bg-cream-100 hover:text-wood-900 over-hero:text-white over-hero:hover:bg-white/15 over-hero:hover:text-white"
                 }`}
               >
-                {promo && <span className="size-2 rounded-full bg-promo-red" aria-hidden />}
+                {promo && <span className="size-2 rounded-full bg-promo-red over-hero:bg-promo-yellow" aria-hidden />}
                 {item.label}
               </Link>
             </li>

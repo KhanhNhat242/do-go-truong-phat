@@ -28,9 +28,11 @@ export const categories: Category[] = [
     name: "Combo phòng ngủ",
     shortName: "Combo phòng ngủ",
     description: "Giường kèm tủ quần áo 4–5 cánh, đồng bộ màu gỗ.",
+    // Ảnh đầu dùng cho thẻ danh mục trang chủ: chọn giường màu sáng để không trùng ảnh giường hộc kéo
+    // của "Giường ngủ gỗ" (thẻ ngay trước) và ảnh tủ 4 cánh của "Tủ quần áo gỗ" (thẻ ngay sau).
     images: [
-      img("combo-giuong-hoc-keo-tu-4-canh", 1, "Giường gỗ có hộc kéo trong combo"),
-      img("combo-giuong-hoc-keo-tu-4-canh", 2, "Tủ quần áo gỗ 4 cánh trong combo"),
+      img("combo-giuong-mau-sang-tu-quan-ao", 1, "Giường gỗ màu sáng có hộc kéo trong combo"),
+      img("combo-giuong-mau-sang-tu-quan-ao", 2, "Các mẫu tủ quần áo gỗ trong combo"),
     ],
   },
   {

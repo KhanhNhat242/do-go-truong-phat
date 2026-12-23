@@ -4,7 +4,7 @@ import { banners, customGallery, site, stats, tetPromo } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
-import { PageHero } from "@/components/layout/PageHero";
+import { CraftHero } from "@/components/layout/CraftHero";
 import { StepTimeline } from "@/components/ui/StepTimeline";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { CustomOrderForm } from "@/components/forms/CustomOrderForm";
@@ -35,11 +35,10 @@ const perks = [
 export default function CustomOrderPage() {
   return (
     <>
-      <PageHero
+      <CraftHero
         title="Đóng đồ gỗ theo yêu cầu"
         description="Giường, tủ, bàn thờ, bàn học, kệ... đóng theo đúng kích thước và màu gỗ gia đình mong muốn."
         image={banners.workshop}
-        tone="light"
         imagePosition="center 78%"
         crumbs={[{ href: "/", label: "Trang chủ" }, { label: "Đóng theo yêu cầu" }]}
       >
@@ -51,7 +50,7 @@ export default function CustomOrderPage() {
             <PhoneIcon className="size-5" /> {site.phone.display}
           </ButtonLink>
         </div>
-      </PageHero>
+      </CraftHero>
 
       {/* Quy trình */}
       <section aria-labelledby="quy-trinh-title" className="bg-white py-15 md:py-20 lg:py-24">

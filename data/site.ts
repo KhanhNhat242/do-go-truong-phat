@@ -59,35 +59,39 @@ export const PENDING = {
   spec: "Liên hệ để được tư vấn",
 } as const;
 
-// Link Maps trên phiếu: https://maps.app.goo.gl/Zhoye9xpN9XW41M77 — CHƯA rõ là cửa hàng nào.
-// Tạm gán cho Long Xuyên (Tỉnh/TP trên phiếu). TODO(sale): Q4
-const PHIEU_MAPS_URL = "https://maps.app.goo.gl/Zhoye9xpN9XW41M77";
-
+// Địa chỉ + giờ mở cửa 2 cửa hàng: chủ dự án cung cấp 23/12/2026 (ảnh chụp Google Maps) — trả lời Q4.
+// "Chỉ đường" và bản đồ nhúng tìm theo địa chỉ. Link Maps trên phiếu (https://maps.app.goo.gl/Zhoye9xpN9XW41M77)
+// chưa rõ là cửa hàng nào nên không dùng nữa.
 const searchUrl = (q: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const embedUrl = (q: string) =>
-  `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=14&output=embed`;
+  `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
+
+const LX_ADDRESS = "19/6A Trần Hưng Đạo, Long Xuyên, An Giang";
+const CD_ADDRESS = "299 Hoàng Diệu, khóm Châu Long 3, Châu Đốc, An Giang";
 
 export const stores: Store[] = [
   {
     id: "long-xuyen",
     name: "Cửa hàng Long Xuyên",
     city: "Long Xuyên, An Giang",
-    address: null, // TODO(sale): Q4
-    hours: null, // TODO(sale): Q4
-    directionsUrl: PHIEU_MAPS_URL,
-    embedUrl: embedUrl("Đồ Gỗ Trường Phát Long Xuyên An Giang"),
-    mapConfirmed: false,
+    address: LX_ADDRESS,
+    // Google Maps: 07:30–21:00 cả 7 ngày trong tuần
+    hours: "07:30 – 21:00, tất cả các ngày trong tuần",
+    directionsUrl: searchUrl(`Đồ Gỗ Trường Phát, ${LX_ADDRESS}`),
+    embedUrl: embedUrl(`Đồ Gỗ Trường Phát, ${LX_ADDRESS}`),
+    mapConfirmed: true,
   },
   {
     id: "chau-doc",
     name: "Cửa hàng Châu Đốc",
     city: "Châu Đốc, An Giang",
-    address: null, // TODO(sale): Q4
-    hours: null, // TODO(sale): Q4
-    directionsUrl: searchUrl("Đồ Gỗ Trường Phát Châu Đốc An Giang"),
-    embedUrl: embedUrl("Đồ Gỗ Trường Phát Châu Đốc An Giang"),
-    mapConfirmed: false,
+    address: CD_ADDRESS,
+    // Google Maps: 08:00–20:00 cả 7 ngày trong tuần
+    hours: "08:00 – 20:00, tất cả các ngày trong tuần",
+    directionsUrl: searchUrl(`Đồ Gỗ Trường Phát, ${CD_ADDRESS}`),
+    embedUrl: embedUrl(`Đồ Gỗ Trường Phát, ${CD_ADDRESS}`),
+    mapConfirmed: true,
   },
 ];
 
@@ -118,10 +122,10 @@ export const deliveryGallery: GalleryItem[] = [
 ];
 
 /**
- * Thứ tự ảnh cho cụm ảnh so le ở trang chủ (components/gallery/CollageGallery.tsx):
- * ô dọc nhận ảnh dọc, ô ngang / vuông nhận ảnh ngang. Chỉ đổi thứ tự, không thêm ảnh.
+ * Thứ tự ảnh cho cụm ảnh scrapbook ở trang chủ (components/gallery/CollageGallery.tsx), theo thứ tự ô SLOTS;
+ * ô dọc nhận ảnh dọc, ô ngang nhận ảnh ngang; ảnh cuối chỉ hiện ở lưới mobile và lightbox. Chỉ đổi thứ tự, không thêm ảnh.
  */
-export const deliveryCollage: GalleryItem[] = [3, 11, 2, 7, 1, 5, 8, 4, 0, 9, 6, 10].map((i) => deliveryGallery[i]);
+export const deliveryCollage: GalleryItem[] = [8, 2, 11, 3, 1, 7, 4, 0, 6, 10, 9, 5].map((i) => deliveryGallery[i]);
 
 /** Mẫu đã đóng / bán lẻ ngoài 5 danh mục — dùng cho trang Đóng theo yêu cầu */
 export const customGallery: GalleryItem[] = [
@@ -139,6 +143,8 @@ export const banners = {
   showroom: { src: "/images/banners/showroom.webp", width: 2000, height: 1500, alt: "Không gian trưng bày bàn ghế gỗ của Trường Phát" },
   storefront: { src: "/images/banners/mat-tien-cua-hang.webp", width: 1280, height: 960, alt: "Mặt tiền cửa hàng Đồ Gỗ Trường Phát" },
   workshop: { src: "/images/banners/trung-bay-do-tho.webp", width: 2000, height: 1500, alt: "Khu trưng bày đồ gỗ chạm khắc" },
+  /** Ảnh nền khối KM Tết (chủ dự án cung cấp 23/12/2026; gốc: public/images/library/nen-khuyen-mai-tet.png). Ảnh trang trí */
+  tetBackground: { src: "/images/banners/nen-khuyen-mai-tet.webp", width: 2000, height: 750, alt: "" },
 } as const;
 
 /**

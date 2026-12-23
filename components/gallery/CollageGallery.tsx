@@ -1,62 +1,89 @@
 "use client";
-// FR-03 — Ảnh giao hàng thực tế dạng cụm ảnh so le (theo ảnh mẫu tạp chí, yêu cầu chủ dự án 21/12/2026).
-// sm+: lưới 24 cột × 20 hàng giữ tỉ lệ khung; mỗi ảnh chiếm một ô chữ nhật riêng, xếp bậc thang, khe mảnh.
-// mobile: lưới 3 cột ảnh vuông (12 ảnh = 4 hàng khít).
-// Bấm ảnh để xem lớn (Lightbox dùng chung). Số thứ tự + chú thích chỉ hiện trên ô đủ lớn.
+// FR-03 — Ảnh giao hàng thực tế dạng cụm ảnh scrapbook (theo ảnh mẫu, yêu cầu chủ dự án 23/12/2026).
+// lg+: khung tỉ lệ 1000 : 620, mỗi ảnh đặt tuyệt đối theo toạ độ đo từ mẫu (đơn vị = 1/1000 bề ngang).
+//   Tiêu đề section nằm trong khoảng trống phía trên giữa, đoạn mô tả ở góc trên trái, vài chú thích nhỏ đặt sát
+//   bên ngoài ảnh (không phủ chữ lên ảnh). Cỡ chữ theo bề ngang khung (container query, đơn vị cqw).
+//   Khung có 11 ô; ảnh thứ 12 (nếu có) chỉ ở lưới nhỏ và trong lightbox.
+// < lg: tiêu đề + mô tả phía trên, lưới 3 cột (sm: 4 cột) ảnh vuông, 12 ảnh khít.
+// Bấm ảnh để xem lớn (Lightbox dùng chung, duyệt được cả 12 ảnh).
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import type { GalleryItem } from "@/data/types";
 import { noOrphan } from "@/lib/text";
 import { Lightbox } from "./Lightbox";
 
-type Slot = {
-  /** Vị trí trong lưới 24 × 20: [cột bắt đầu, số cột, hàng bắt đầu, số hàng] */
-  area: [number, number, number, number];
-  /** Ô đủ lớn để hiện số thứ tự + chú thích */
-  label?: boolean;
-};
+/** Khung toạ độ: rộng 1000, cao 620 */
+const FW = 1000;
+const FH = 620;
+
+type Box = [x: number, y: number, w: number, h: number];
+
+/** Chú thích nhỏ đặt ngay trên / dưới ảnh (căn trái theo ảnh) */
+type Slot = { box: Box; caption?: "above" | "below" };
 
 /**
- * 12 ô theo ảnh mẫu, thứ tự đọc từ trái sang phải. Ô dọc dành cho ảnh dọc, ô ngang cho ảnh ngang.
- * Khung lưới rộng : cao = 620 : 480 (đo từ mẫu).
+ * 11 ô theo ảnh mẫu (đọc từ trái sang phải). Ô dọc cho ảnh dọc, ô ngang / gần vuông cho ảnh ngang.
+ * Thứ tự ảnh tương ứng ở data/site.ts → deliveryCollage.
  */
 const SLOTS: Slot[] = [
-  { area: [1, 3, 6, 3] }, //          ô nhỏ bên trái
-  { area: [4, 6, 1, 8], label: true }, // ô dọc lớn trên
-  { area: [5, 5, 9, 7], label: true }, // ô dọc dưới
-  { area: [10, 3, 2, 3] }, //         ô nhỏ trên cùng
-  { area: [10, 6, 5, 7], label: true }, // ô lớn giữa
-  { area: [10, 5, 12, 5], label: true }, // ô dưới giữa
-  { area: [16, 3, 3, 3] }, //         ô nhỏ
-  { area: [16, 4, 6, 6], label: true }, // ô dọc
-  { area: [20, 5, 8, 4], label: true }, // ô ngang phải
-  { area: [15, 4, 12, 7], label: true }, // ô dọc dưới
-  { area: [19, 4, 12, 5], label: true }, // ô dưới phải
-  { area: [19, 3, 17, 4] }, //        ô nhỏ cuối
+  { box: [160, 0, 135, 135] }, //                   nhỏ trên trái
+  { box: [305, 0, 165, 255] }, //                   dọc cột 2
+  { box: [40, 150, 255, 410], caption: "below" }, // dọc lớn bên trái
+  { box: [305, 268, 165, 127] }, //                 ngang nhỏ giữa
+  { box: [485, 150, 345, 245] }, //                 ngang lớn giữa
+  { box: [845, 290, 125, 105], caption: "above" }, // nhỏ bên phải
+  { box: [845, 0, 155, 245] }, //                   dọc góc trên phải
+  { box: [305, 408, 235, 180] }, //                 ngang dưới giữa
+  { box: [552, 408, 150, 212] }, //                 dọc dưới
+  { box: [702, 408, 170, 130], caption: "below" }, // ngang dưới phải (sát ô dọc bên trái)
+  { box: [885, 408, 115, 170] }, //                 dọc góc dưới phải
 ];
 
-export function CollageGallery({ items }: { items: GalleryItem[] }) {
+/** Khoảng trống cho tiêu đề và đoạn mô tả (lg+) */
+const TITLE_BOX: Box = [485, 8, 345, 132];
+const DESC_BOX: Box = [0, 0, 148, 135];
+
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+const place = ([x, y, w, h]: Box) =>
+  ({ "--x": pct(x, FW), "--y": pct(y, FH), "--w": pct(w, FW), "--h": pct(h, FH) }) as CSSProperties;
+/** Áp toạ độ từ lg trở lên */
+const PLACED = "lg:absolute lg:left-(--x) lg:top-(--y) lg:w-(--w) lg:h-(--h)";
+const CAPTION = "text-[clamp(13px,1.2cqw,16px)] font-semibold lowercase tracking-[0.02em] text-wood-900";
+
+export function CollageGallery({
+  items,
+  title,
+  description,
+}: {
+  items: GalleryItem[];
+  /** Tiêu đề section (h2), ở lg+ đặt vào khoảng trống của cụm ảnh */
+  title: ReactNode;
+  description: string;
+}) {
   const [index, setIndex] = useState<number | null>(null);
-  const shown = items.slice(0, SLOTS.length);
 
   return (
-    <>
-      <ul className="grid grid-cols-3 gap-1.5 sm:aspect-[620/480] sm:grid-cols-[repeat(24,minmax(0,1fr))] sm:grid-rows-[repeat(20,minmax(0,1fr))] sm:gap-1.5 lg:gap-2">
-        {shown.map((item, i) => {
-          const { area, label } = SLOTS[i];
-          const [col, cols, row, rows] = area;
+    <div className="@container relative lg:aspect-[1000/620]">
+      {/* Tiêu đề + mô tả: < lg nằm trên lưới; lg+ đặt vào khoảng trống của khung */}
+      <div data-reveal="up" className={PLACED} style={place(TITLE_BOX)}>
+        {title}
+      </div>
+      <p
+        className={`mt-5 max-w-sm text-base text-muted lg:mt-0 lg:flex lg:max-w-none lg:items-end lg:justify-end lg:text-right lg:text-[clamp(13px,1.2cqw,16px)] ${PLACED}`}
+        style={place(DESC_BOX)}
+      >
+        <span>{noOrphan(description)}</span>
+      </p>
+
+      <ul className="mt-8 grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:mt-0 lg:block">
+        {items.map((item, i) => {
+          const slot = SLOTS[i];
           return (
             <li
               key={item.src}
               data-reveal="zoom"
-              style={
-                {
-                  "--reveal-delay": `${(i % 6) * 60}ms`,
-                  "--c": `${col} / span ${cols}`,
-                  "--r": `${row} / span ${rows}`,
-                } as CSSProperties
-              }
-              className="aspect-square sm:aspect-auto sm:[grid-column:var(--c)] sm:[grid-row:var(--r)]"
+              style={{ ...(slot ? place(slot.box) : {}), "--reveal-delay": `${(i % 6) * 60}ms` } as CSSProperties}
+              className={`relative aspect-square lg:aspect-auto ${slot ? PLACED : "lg:hidden"}`}
             >
               <button
                 type="button"
@@ -69,27 +96,31 @@ export function CollageGallery({ items }: { items: GalleryItem[] }) {
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes={`(min-width: 1024px) ${Math.round((cols / 24) * 62)}vw, (min-width: 640px) ${Math.round((cols / 24) * 100)}vw, 33vw`}
+                    sizes={
+                      slot
+                        ? `(min-width: 1024px) ${Math.round((slot.box[2] / FW) * 100)}vw, (min-width: 640px) 25vw, 33vw`
+                        : "(min-width: 640px) 25vw, 33vw"
+                    }
                     className="reveal-zoom object-cover"
                   />
                 </span>
-                {label && (
-                  <>
-                    <span aria-hidden className="absolute inset-0 hidden bg-gradient-to-t from-wood-900/75 via-wood-900/0 to-transparent sm:block" />
-                    <span className="absolute inset-x-0 bottom-0 hidden p-2.5 text-left text-white sm:block lg:p-3">
-
-                      <span className="mt-1 hidden text-[13px] font-medium italic leading-snug md:block lg:hidden xl:block xl:text-[14px]">
-                        {noOrphan(item.caption)}
-                      </span>
-                    </span>
-                  </>
-                )}
               </button>
+              {/* Chú thích nhỏ đặt sát bên ngoài ảnh (lg+) */}
+              {slot?.caption && (
+                <span
+                  aria-hidden
+                  className={`absolute left-0 hidden whitespace-nowrap lg:block ${CAPTION} ${
+                    slot.caption === "above" ? "bottom-full mb-[0.6cqw]" : "top-full mt-[0.6cqw]"
+                  }`}
+                >
+                  {item.caption}
+                </span>
+              )}
             </li>
           );
         })}
       </ul>
       <Lightbox items={items} index={index} onClose={() => setIndex(null)} onChange={setIndex} />
-    </>
+    </div>
   );
 }

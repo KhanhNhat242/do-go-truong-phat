@@ -2,6 +2,9 @@
 
 @import "tailwindcss";
 
+/* Biến thể cho phần tử trong header khi header đang hoà vào Hero (xem .site-header) */
+@custom-variant over-hero (body:has([data-header-blend]) .site-header:not([data-past-hero]) &);
+
 /* Design tokens — REQUIREMENTS mục 9.1 (RULES R5.1). Không dùng dark mode (R5.3). */
 @theme {
   --color-background: #ffffff;
@@ -118,6 +121,54 @@ body {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* Header hoà vào Hero trang chủ (Hero gắn [data-header-blend]). Mặc định nền nâu như Hero (không chớp trắng lúc tải);
+   HeaderHeroWatch gắn [data-past-hero] khi đã cuộn qua Hero → chuyển dần về nền trắng mờ như cũ.
+   Chữ, nút trong header đổi tông bằng biến thể Tailwind `over-hero:` (khai báo bên dưới). */
+.site-header {
+  transition:
+    background-color 450ms var(--ease-out-soft),
+    border-color 450ms var(--ease-out-soft);
+}
+
+body:has([data-header-blend]) .site-header:not([data-past-hero]) {
+  background: var(--color-wood-700);
+  border-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Desktop: Hero kéo lên nằm dưới header (mép trên ảnh trùng mép trên header). Ở đầu trang header trong suốt;
+   cuộn xuống trong Hero thì header nâu đặc để menu không đè lên ảnh. */
+@media (min-width: 64rem) {
+  body:has([data-header-blend]) .site-header:not([data-past-hero]):not([data-scrolled]) {
+    background: transparent;
+  }
+}
+
+/* Mép chéo của Hero ở mép trên phải nằm sau mép phải menu (đo thực tế) + ~60px (dải trắng xé + khoảng thở),
+   để logo + menu luôn nằm trên nền nâu. Hero.tsx dùng: --tear-top = max(60%, --tear-top-min). */
+@media (min-width: 64rem) {
+  [data-header-blend] {
+    --tear-top-min: 880px;
+  }
+}
+@media (min-width: 80rem) {
+  [data-header-blend] {
+    --tear-top-min: 930px;
+  }
+}
+@media (min-width: 96rem) {
+  [data-header-blend] {
+    --tear-top-min: calc(max(56px, (100vw - 1600px) / 2 + 56px) + 832px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 /* Nature Distilled + Flat: KHÔNG dùng hoạ tiết vân gỗ / chấm / grain trang trí.
@@ -270,11 +321,11 @@ body {
 }
 
 /* ===== Danh mục trang chủ (CategoryShowcase): chuyển danh mục khi cuộn (scroll-driven) ===== */
-/* Chữ / ảnh nhỏ của danh mục mới trượt từ trái sang phải */
+/* Chữ mô tả của danh mục mới trượt vào từ phải sang trái, cùng hướng với dải thẻ */
 @keyframes cat-text-in {
   from {
     opacity: 0;
-    transform: translateX(-36px);
+    transform: translateX(36px);
   }
   to {
     opacity: 1;
@@ -284,53 +335,6 @@ body {
 
 .cat-text-in {
   animation: cat-text-in 0.7s var(--ease-out-soft) both;
-}
-
-/* Ảnh lớn: ảnh mới trượt từ trái vào, sau đó phóng to dần */
-@keyframes cat-img-in {
-  from {
-    opacity: 0;
-    transform: translateX(-12%);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes cat-img-zoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.1);
-  }
-}
-
-.cat-img {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-/* Ảnh đang chọn hiện ngay (không mờ dần) để khớp lúc ảnh bay hạ cánh; ảnh cũ mờ dần phía dưới */
-.cat-img.is-active {
-  z-index: 1;
-  opacity: 1;
-  transition: none;
-}
-
-/* Mobile / nhảy nhiều nấc: ảnh mới trượt từ trái vào rồi phóng to */
-.cat-img.is-active.cat-anim {
-  animation: cat-img-in 0.8s var(--ease-out-soft) both;
-}
-
-.cat-img.is-active img {
-  animation: cat-img-zoom 2.4s var(--ease-out-soft) 0.15s both;
-}
-
-/* Dòng đang chọn trong danh sách bên phải trượt nhẹ sang phải */
-.cat-row.is-active .cat-row-title {
-  animation: cat-text-in 0.6s var(--ease-out-soft) both;
 }
 
 /* ===== Vé KM Tết (FloatingTickets): nổi bồng bềnh + rê chuột đưa vé ra giữa màn hình ===== */
@@ -479,9 +483,6 @@ body {
   .lightbox-fade,
   .animate-hero-in,
   .cat-text-in,
-  .cat-img.is-active.cat-anim,
-  .cat-img.is-active img,
-  .cat-row.is-active .cat-row-title,
   .value-pop,
   .chip-check {
     animation: none;
@@ -507,5 +508,45 @@ body {
   .group:hover .bento-img,
   .group:focus-within .bento-img {
     transform: none;
+  }
+}
+
+/* Banner /khuyen-mai (PromoHero): hoạ tiết Tết — đồng xu, nén vàng, bao lì xì bay nhấp nhô; sao lấp lánh.
+   Độ trễ từng món đặt bằng style animation-delay để không chuyển động đồng loạt. */
+@keyframes tet-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tet-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(calc(var(--tet-rot, 0deg) + 4deg));
+  }
+}
+
+.tet-float {
+  transform: rotate(var(--tet-rot, 0deg));
+  animation: tet-float 6s ease-in-out infinite;
+}
+
+@keyframes tet-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tet-twinkle {
+  animation: tet-twinkle 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tet-float,
+  .tet-twinkle {
+    animation: none;
   }
 }

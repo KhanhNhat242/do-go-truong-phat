@@ -15,10 +15,10 @@ export function Logo({ tone = "dark", size = 48, preload = false }: { tone?: "da
         preload={preload}
       />
       <span className="flex flex-col leading-tight">
-        <span className={`whitespace-nowrap text-[17px] font-extrabold tracking-[-0.01em] sm:text-lg ${light ? "text-white" : "text-wood-900"}`}>
+        <span className={`whitespace-nowrap text-[17px] font-extrabold tracking-[-0.01em] sm:text-lg ${light ? "text-white" : "text-wood-900 transition-colors duration-500 over-hero:text-white"}`}>
           {site.name}
         </span>
-        <span className={`whitespace-nowrap text-[12px] font-medium ${light ? "text-white/70" : "text-muted"}`}>
+        <span className={`whitespace-nowrap text-[12px] font-medium ${light ? "text-white/70" : "text-muted transition-colors duration-500 over-hero:text-white/80"}`}>
           Long Xuyên · Châu Đốc
         </span>
       </span>

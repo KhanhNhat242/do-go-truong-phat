@@ -22,7 +22,7 @@ export function MobileMenu() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="press inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-wood-900"
+        className="press inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-wood-900 over-hero:border-transparent"
         aria-label="Mở menu"
         aria-expanded={open}
       >

@@ -1,13 +1,13 @@
 // /cua-hang — Hệ thống 2 cửa hàng (FR-04)
 import type { Metadata } from "next";
 import Image from "next/image";
-import { banners, deliveryGallery, site, stores } from "@/data/site";
+import { deliveryGallery, site, stores } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
-import { PageHero } from "@/components/layout/PageHero";
+import { StoreHero } from "@/components/stores/StoreHero";
 import { StoreCard } from "@/components/stores/StoreCard";
-import { FacebookIcon, PhoneIcon, ZaloIcon } from "@/components/ui/Icons";
+import { FacebookIcon } from "@/components/ui/Icons";
 import { noOrphan } from "@/lib/text";
 
 export const metadata: Metadata = {
@@ -20,21 +20,7 @@ const truck = deliveryGallery[0];
 export default function StoresPage() {
   return (
     <>
-      <PageHero
-        title="2 cửa hàng tại Long Xuyên & Châu Đốc"
-        description="Ghé xem hàng trực tiếp, hoặc gọi trước để được tư vấn mẫu và giao tận nhà."
-        image={banners.storefront}
-        crumbs={[{ href: "/", label: "Trang chủ" }, { label: "Cửa hàng" }]}
-      >
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href={site.phone.tel} variant="light" size="lg">
-            <PhoneIcon className="size-5" /> {site.phone.display}
-          </ButtonLink>
-          <ButtonLink href={site.zalo} variant="ghost-light" size="lg">
-            <ZaloIcon className="size-6" /> Chat Zalo
-          </ButtonLink>
-        </div>
-      </PageHero>
+      <StoreHero crumbs={[{ href: "/", label: "Trang chủ" }, { label: "Cửa hàng" }]} />
 
       <section aria-labelledby="ban-do-title" className="bg-white py-15 md:py-20 lg:py-24">
         <Container>
